@@ -27,14 +27,12 @@ android {
         disable "MissingTranslation"
     }
 
-    // Robolectric needs this to find resources with Android Studio 3+
     testOptions {
         unitTests {
             includeAndroidResources = true
         }
     }
 
-    // ACRA depends on Java 8
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
@@ -44,15 +42,15 @@ android {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
-    // Android support
+    // Android Support
     implementation 'com.android.support:appcompat-v7:27.1.1'
     implementation 'com.android.support:design:27.1.1'
 
-    // FFmpeg AAR — باید در app/libs/android-ffmpeg-release.aar موجود باشد
-    implementation 'protect:android-ffmpeg:release@aar'
+    // FFmpeg AAR — باید فایل android-ffmpeg-release.aar در app/libs/ قرار داشته باشد
+    implementation(name: 'android-ffmpeg-release', ext: 'aar')
 
-    // جایگزین com.crystal:crystalrangeseekbar:1.1.3 (از JCenter حذف شده)
-    implementation 'com.github.CrystalChen:crystal-range-seekbar:1.1.3'
+    // جایگزین صحیح CrystalRangeSeekbar از JitPack
+    implementation 'com.github.luongvo:crystal-range-seekbar:1.1.4'
 
     // Utilities
     implementation 'commons-io:commons-io:2.6'
@@ -60,14 +58,14 @@ dependencies {
     implementation 'org.javatuples:javatuples:1.2'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.9.8'
 
-    // UI helpers
+    // UI
     implementation 'com.nononsenseapps:filepicker:4.2.1'
     implementation 'com.simplecityapps:recyclerview-fastscroll:1.0.18'
 
-    // Crash reporting
+    // Crash Reporting
     implementation 'ch.acra:acra:4.11'
 
-    // Unit tests
+    // Unit Tests
     testImplementation 'junit:junit:4.12'
     testImplementation 'org.robolectric:robolectric:3.8'
     testImplementation 'org.mockito:mockito-core:2.8.9'
