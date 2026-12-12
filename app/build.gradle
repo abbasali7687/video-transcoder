@@ -49,7 +49,7 @@ dependencies {
     // FFmpeg AAR — باید فایل android-ffmpeg-release.aar در app/libs/ قرار داشته باشد
     implementation(name: 'android-ffmpeg-release', ext: 'aar')
 
-    // جایگزین صحیح CrystalRangeSeekbar از JitPack
+    // CrystalRangeSeekbar از JitPack (فورک فعال)
     implementation 'com.github.luongvo:crystal-range-seekbar:1.1.4'
 
     // Utilities

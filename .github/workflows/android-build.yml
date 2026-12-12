@@ -13,15 +13,27 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools'
-        env:
-          SKIP_JDK_VERSION_CHECK: "true"
+      - name: Install clean Android SDK (avoid pre-installed 37.x platforms)
+        run: |
+          set -e
+          SDK_ROOT="$HOME/android-sdk-clean"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          cd "$SDK_ROOT/cmdline-tools"
+          curl -fsSL -o clt.zip "https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip"
+          unzip -q clt.zip
+          mv cmdline-tools latest
+          rm clt.zip
 
-      - name: Install required SDK packages
-        run: sdkmanager "platforms;android-27" "build-tools;26.0.2"
+          SDKMGR="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMGR" --sdk_root="$SDK_ROOT" --licenses > /dev/null
+          yes | "$SDKMGR" --sdk_root="$SDK_ROOT" \
+            "platforms;android-27" \
+            "build-tools;26.0.2" \
+            "platform-tools"
+
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
 
       - name: Set up JDK 8 for Gradle
         uses: actions/setup-java@v4
@@ -33,7 +45,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:

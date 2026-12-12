@@ -17,7 +17,7 @@ allprojects {
         mavenCentral()
         maven { url 'https://jitpack.io' }
         flatDir {
-            dirs 'libs', "$rootDir/app/libs" // مسیرهای صحیح برای AAR محلی
+            dirs "$rootDir/app/libs"
         }
     }
 }
