@@ -6,13 +6,14 @@
     android:layout_height="match_parent"
     android:fadeScrollbars="false"
     android:layout_weight="1"
-    android:background="@color/inputContrastBackground"
+    android:background="@drawable/bg_deep_gradient"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/dp24">
 
         <VideoView
             android:id="@+id/videoView"
@@ -21,26 +22,36 @@
             android:layout_gravity="center"
             android:layout_marginLeft="@dimen/dp20"
             android:layout_marginRight="@dimen/dp20"
-            android:layout_marginTop="@dimen/dp5" />
+            android:layout_marginTop="@dimen/dp16"
+            android:background="@drawable/bg_video_frame" />
 
         <com.crystal.crystalrangeseekbar.widgets.CrystalRangeSeekbar
             android:id="@+id/rangeSeekBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/dp20"
+            android:layout_marginRight="@dimen/dp20"
+            android:layout_marginTop="@dimen/dp12"
             app:data_type="_integer"
-            android:visibility="invisible"
-            />
+            android:visibility="invisible" />
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/dp16"
+            android:layout_marginRight="@dimen/dp16"
+            android:layout_marginTop="@dimen/dp12"
+            android:layout_marginBottom="@dimen/dp16"
+            android:background="@drawable/bg_glass_panel"
+            android:padding="@dimen/dp10">
+
             <TextView
                 android:id="@+id/tvLeft"
                 android:visibility="invisible"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
-                android:textColor="#000000" />
+                android:textColor="#DFF4FF" />
 
             <TextView
                 android:id="@+id/tvRight"
@@ -48,7 +59,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
-                android:textColor="#000000" />
+                android:textColor="#DFF4FF" />
 
             <LinearLayout
                 android:id="@+id/buttonContainer"
@@ -57,57 +68,78 @@
                 android:layout_centerHorizontal="true"
                 android:layout_below="@id/tvRight"
                 android:orientation="horizontal">
+
                 <ImageView
                     android:id="@+id/startJumpBack"
                     android:layout_width="@dimen/timeNavButtonSize"
                     android:layout_height="@dimen/timeNavButtonSize"
                     android:layout_gravity="center_vertical"
                     android:visibility="gone"
-                    android:src="@drawable/ic_fast_rewind_black_24dp"/>
+                    android:tint="#4DD0E1"
+                    android:src="@drawable/ic_fast_rewind_black_24dp" />
+
                 <ImageView
                     android:id="@+id/startJumpForward"
                     android:layout_width="@dimen/timeNavButtonSize"
                     android:layout_height="@dimen/timeNavButtonSize"
                     android:layout_gravity="center_vertical"
                     android:visibility="gone"
-                    android:src="@drawable/ic_fast_forward_black_24dp"/>
+                    android:tint="#4DD0E1"
+                    android:src="@drawable/ic_fast_forward_black_24dp" />
+
                 <Button
                     android:id="@+id/selectVideo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
-                    android:text="@string/selectVideo"
-                    />
+                    android:background="@drawable/bg_primary_button"
+                    android:textColor="#DFF4FF"
+                    android:textAllCaps="false"
+                    android:text="@string/selectVideo" />
+
                 <Button
                     android:id="@+id/encode"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="@dimen/dp8"
+                    android:layout_marginStart="@dimen/dp8"
                     android:visibility="gone"
-                    android:text="@string/encode"
-                    />
+                    android:background="@drawable/bg_primary_button"
+                    android:textColor="#DFF4FF"
+                    android:textAllCaps="false"
+                    android:text="@string/encode" />
+
                 <Button
                     android:id="@+id/cancel"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="@dimen/dp8"
+                    android:layout_marginStart="@dimen/dp8"
                     android:visibility="gone"
-                    android:text="@string/cancel"
-                    />
+                    android:background="@drawable/bg_secondary_button"
+                    android:textColor="#DFF4FF"
+                    android:textAllCaps="false"
+                    android:text="@string/cancel" />
+
                 <ImageView
                     android:id="@+id/endJumpBack"
                     android:layout_width="@dimen/timeNavButtonSize"
                     android:layout_height="@dimen/timeNavButtonSize"
                     android:layout_gravity="center_vertical"
                     android:visibility="gone"
-                    android:src="@drawable/ic_fast_rewind_black_24dp"/>
+                    android:tint="#4DD0E1"
+                    android:src="@drawable/ic_fast_rewind_black_24dp" />
+
                 <ImageView
                     android:id="@+id/endJumpForward"
                     android:layout_width="@dimen/timeNavButtonSize"
                     android:layout_height="@dimen/timeNavButtonSize"
                     android:layout_gravity="center_vertical"
                     android:visibility="gone"
-                    android:src="@drawable/ic_fast_forward_black_24dp"/>
+                    android:tint="#4DD0E1"
+                    android:src="@drawable/ic_fast_forward_black_24dp" />
             </LinearLayout>
 
             <ProgressBar
@@ -116,7 +148,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:visibility="gone"
-                android:layout_below="@id/buttonContainer"/>
+                android:layout_marginTop="@dimen/dp8"
+                android:layout_below="@id/buttonContainer" />
 
             <!-- Basic Settings Title -->
             <TextView
@@ -127,18 +160,21 @@
                 android:paddingRight="@dimen/titlePaddingHorizontal"
                 android:paddingStart="@dimen/titlePaddingHorizontal"
                 android:paddingTop="@dimen/titlePaddingTop"
+                android:paddingBottom="@dimen/dp6"
                 android:layout_below="@id/encodeProgress"
                 android:text="@string/basicSettingsTitle"
+                android:textColor="#4DD0E1"
+                android:textStyle="bold"
                 android:textSize="@dimen/inputTitleSize"
-                android:visibility="gone"
-                />
+                android:visibility="gone" />
+
             <View
                 android:id="@+id/basicSettingsTopDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/basicSettingsText"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Container Type -->
             <LinearLayout
@@ -146,15 +182,18 @@
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/inputBackground"
+                android:background="@drawable/bg_glass_row"
                 android:layout_below="@id/basicSettingsTopDivider"
+                android:gravity="center_vertical"
                 android:visibility="gone">
+
                 <TextView
                     android:text="@string/container"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:padding="@dimen/inputPadding"
-                    android:textSize="@dimen/inputSize"/>
+                    android:textColor="#DFF4FF"
+                    android:textSize="@dimen/inputSize" />
 
                 <Spinner
                     android:id="@+id/containerSpinner"
@@ -164,13 +203,14 @@
                     android:textSize="@dimen/inputSize"
                     android:drawSelectorOnTop="true" />
             </LinearLayout>
+
             <View
                 android:id="@+id/containerTypeContainerDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/containerTypeContainer"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Video Settings Title -->
             <TextView
@@ -181,18 +221,21 @@
                 android:paddingRight="@dimen/titlePaddingHorizontal"
                 android:paddingStart="@dimen/titlePaddingHorizontal"
                 android:paddingTop="@dimen/titlePaddingTop"
+                android:paddingBottom="@dimen/dp6"
                 android:layout_below="@id/containerTypeContainerDivider"
                 android:text="@string/videoSettingsTitle"
+                android:textColor="#4DD0E1"
+                android:textStyle="bold"
                 android:textSize="@dimen/inputTitleSize"
-                android:visibility="gone"
-                />
+                android:visibility="gone" />
+
             <View
                 android:id="@+id/videoSettingsTextTopDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/videoSettingsText"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Video Codec -->
             <LinearLayout
@@ -200,15 +243,18 @@
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/inputBackground"
+                android:background="@drawable/bg_glass_row"
                 android:layout_below="@id/videoSettingsTextTopDivider"
+                android:gravity="center_vertical"
                 android:visibility="gone">
+
                 <TextView
                     android:text="@string/codec"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:padding="@dimen/inputPadding"
-                    android:textSize="@dimen/inputSize"/>
+                    android:textColor="#DFF4FF"
+                    android:textSize="@dimen/inputSize" />
 
                 <Spinner
                     android:id="@+id/videoCodecSpinner"
@@ -218,13 +264,14 @@
                     android:textSize="@dimen/inputSize"
                     android:drawSelectorOnTop="true" />
             </LinearLayout>
+
             <View
                 android:id="@+id/videoCodecContainerDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/videoCodecContainer"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Frames Per Second -->
             <LinearLayout
@@ -232,15 +279,18 @@
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/inputBackground"
+                android:background="@drawable/bg_glass_row"
                 android:layout_below="@id/videoCodecContainerDivider"
+                android:gravity="center_vertical"
                 android:visibility="gone">
+
                 <TextView
                     android:text="@string/fps"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:padding="@dimen/inputPadding"
-                    android:textSize="@dimen/inputSize"/>
+                    android:textColor="#DFF4FF"
+                    android:textSize="@dimen/inputSize" />
 
                 <Spinner
                     android:id="@+id/fpsSpinner"
@@ -250,13 +300,14 @@
                     android:textSize="@dimen/inputSize"
                     android:drawSelectorOnTop="true" />
             </LinearLayout>
+
             <View
                 android:id="@+id/fpsContainerDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/fpsContainer"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Resolution -->
             <LinearLayout
@@ -264,15 +315,18 @@
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/inputBackground"
+                android:background="@drawable/bg_glass_row"
                 android:layout_below="@id/fpsContainerDivider"
+                android:gravity="center_vertical"
                 android:visibility="gone">
+
                 <TextView
                     android:text="@string/resolution"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:padding="@dimen/inputPadding"
-                    android:textSize="@dimen/inputSize"/>
+                    android:textColor="#DFF4FF"
+                    android:textSize="@dimen/inputSize" />
 
                 <Spinner
                     android:id="@+id/resolutionSpinner"
@@ -283,15 +337,16 @@
                     android:drawSelectorOnTop="true" />
             </LinearLayout>
 
-            <!-- Resolution Custom-->
+            <!-- Resolution Custom -->
             <RelativeLayout
                 android:id="@+id/resolutionCustomContainer"
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/inputBackground"
+                android:background="@drawable/bg_glass_row"
                 android:layout_below="@id/resolutionContainer"
                 android:visibility="gone">
+
                 <EditText
                     android:id="@+id/resolutionCustom"
                     android:hint="1920×1080"
@@ -299,15 +354,19 @@
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:padding="@dimen/inputPadding"
-                    android:textSize="@dimen/inputSize"/>
+                    android:background="@drawable/bg_input_field"
+                    android:textColor="#DFF4FF"
+                    android:textColorHint="#6FB8DD"
+                    android:textSize="@dimen/inputSize" />
             </RelativeLayout>
+
             <View
                 android:id="@+id/resolutionContainerDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/resolutionCustomContainer"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Video Bitrate -->
             <LinearLayout
@@ -315,17 +374,20 @@
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/inputBackground"
+                android:background="@drawable/bg_glass_row"
                 android:layout_below="@id/resolutionContainerDivider"
                 android:paddingEnd="@dimen/inputPadding"
                 android:paddingRight="@dimen/inputPadding"
+                android:gravity="center_vertical"
                 android:visibility="gone">
+
                 <TextView
                     android:text="@string/bitrate"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:padding="@dimen/inputPadding"
-                    android:textSize="@dimen/inputSize"/>
+                    android:textColor="#DFF4FF"
+                    android:textSize="@dimen/inputSize" />
 
                 <EditText
                     android:id="@+id/videoBitrateValue"
@@ -333,15 +395,19 @@
                     android:layout_height="wrap_content"
                     android:layout_width="match_parent"
                     android:inputType="number"
-                    android:textSize="@dimen/inputSize"/>
+                    android:background="@drawable/bg_input_field"
+                    android:textColor="#DFF4FF"
+                    android:textColorHint="#6FB8DD"
+                    android:textSize="@dimen/inputSize" />
             </LinearLayout>
+
             <View
                 android:id="@+id/videoBitrateContainerDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/videoBitrateContainer"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Audio Settings Title -->
             <TextView
@@ -352,18 +418,21 @@
                 android:paddingRight="@dimen/titlePaddingHorizontal"
                 android:paddingStart="@dimen/titlePaddingHorizontal"
                 android:paddingTop="@dimen/titlePaddingTop"
+                android:paddingBottom="@dimen/dp6"
                 android:layout_below="@id/videoBitrateContainerDivider"
                 android:text="@string/audioSettingsTitle"
+                android:textColor="#4DD0E1"
+                android:textStyle="bold"
                 android:textSize="@dimen/inputTitleSize"
-                android:visibility="gone"
-                />
+                android:visibility="gone" />
+
             <View
                 android:id="@+id/audioSettingsTextTopDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/audioSettingsText"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Audio Codec -->
             <LinearLayout
@@ -371,15 +440,18 @@
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/inputBackground"
+                android:background="@drawable/bg_glass_row"
                 android:layout_below="@id/audioSettingsTextTopDivider"
+                android:gravity="center_vertical"
                 android:visibility="gone">
+
                 <TextView
                     android:text="@string/codec"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:padding="@dimen/inputPadding"
-                    android:textSize="@dimen/inputSize"/>
+                    android:textColor="#DFF4FF"
+                    android:textSize="@dimen/inputSize" />
 
                 <Spinner
                     android:id="@+id/audioCodecSpinner"
@@ -389,13 +461,14 @@
                     android:textSize="@dimen/inputSize"
                     android:drawSelectorOnTop="true" />
             </LinearLayout>
+
             <View
                 android:id="@+id/audioCodecContainerDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/audioCodecContainer"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Audio Bitrate -->
             <LinearLayout
@@ -403,15 +476,18 @@
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/inputBackground"
+                android:background="@drawable/bg_glass_row"
                 android:layout_below="@id/audioCodecContainerDivider"
+                android:gravity="center_vertical"
                 android:visibility="gone">
+
                 <TextView
                     android:text="@string/bitrate"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:padding="@dimen/inputPadding"
-                    android:textSize="@dimen/inputSize"/>
+                    android:textColor="#DFF4FF"
+                    android:textSize="@dimen/inputSize" />
 
                 <Spinner
                     android:id="@+id/audioBitrateSpinner"
@@ -421,13 +497,14 @@
                     android:textSize="@dimen/inputSize"
                     android:drawSelectorOnTop="true" />
             </LinearLayout>
+
             <View
                 android:id="@+id/audioBitrateContainerDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/audioBitrateContainer"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Audio Sample Rate -->
             <LinearLayout
@@ -435,15 +512,18 @@
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/inputBackground"
+                android:background="@drawable/bg_glass_row"
                 android:layout_below="@id/audioBitrateContainerDivider"
+                android:gravity="center_vertical"
                 android:visibility="gone">
+
                 <TextView
                     android:text="@string/sampleRate"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:padding="@dimen/inputPadding"
-                    android:textSize="@dimen/inputSize"/>
+                    android:textColor="#DFF4FF"
+                    android:textSize="@dimen/inputSize" />
 
                 <Spinner
                     android:id="@+id/audioSampleRateSpinner"
@@ -453,13 +533,14 @@
                     android:textSize="@dimen/inputSize"
                     android:drawSelectorOnTop="true" />
             </LinearLayout>
+
             <View
                 android:id="@+id/audioSampleRateContainerDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/audioSampleRateContainer"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <!-- Audio Channel -->
             <LinearLayout
@@ -467,15 +548,18 @@
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/inputBackground"
+                android:background="@drawable/bg_glass_row"
                 android:layout_below="@id/audioSampleRateContainerDivider"
+                android:gravity="center_vertical"
                 android:visibility="gone">
+
                 <TextView
                     android:text="@string/channels"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:padding="@dimen/inputPadding"
-                    android:textSize="@dimen/inputSize"/>
+                    android:textColor="#DFF4FF"
+                    android:textSize="@dimen/inputSize" />
 
                 <Spinner
                     android:id="@+id/audioChannelSpinner"
@@ -485,13 +569,14 @@
                     android:textSize="@dimen/inputSize"
                     android:drawSelectorOnTop="true" />
             </LinearLayout>
+
             <View
                 android:id="@+id/audioChannelContainerDivider"
                 android:layout_height="@dimen/inputBorderThickness"
                 android:layout_width="match_parent"
-                android:background="@color/inputBorder"
+                android:background="@drawable/glass_divider"
                 android:layout_below="@id/audioChannelContainer"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
         </RelativeLayout>
 

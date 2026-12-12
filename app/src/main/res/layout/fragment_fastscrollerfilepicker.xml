@@ -10,6 +10,7 @@
                 xmlns:tools="http://schemas.android.com/tools"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:background="@drawable/bg_deep_gradient"
                 xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <android.support.v7.widget.Toolbar
@@ -17,7 +18,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:background="?attr/colorPrimary"
+        android:layout_marginLeft="@dimen/dp8"
+        android:layout_marginRight="@dimen/dp8"
+        android:layout_marginTop="@dimen/dp8"
+        android:background="@drawable/bg_glass_panel"
+        android:elevation="@dimen/dp2"
         android:minHeight="?attr/actionBarSize"
         android:theme="?nnf_toolbarTheme">
 
@@ -27,6 +32,8 @@
             android:layout_height="wrap_content"
             android:ellipsize="start"
             android:singleLine="true"
+            android:textColor="#DFF4FF"
+            android:textStyle="bold"
             android:textAppearance="@style/TextAppearance.AppCompat.Widget.ActionBar.Title"/>
     </android.support.v7.widget.Toolbar>
 
@@ -36,6 +43,12 @@
         android:layout_height="wrap_content"
         android:layout_above="@+id/nnf_buttons_container"
         android:layout_below="@+id/nnf_picker_toolbar"
+        android:layout_marginLeft="@dimen/dp8"
+        android:layout_marginRight="@dimen/dp8"
+        android:layout_marginTop="@dimen/dp8"
+        android:background="@drawable/bg_glass_panel"
+        android:clipToPadding="false"
+        android:padding="@dimen/dp4"
         android:descendantFocusability="afterDescendants"
         android:focusable="true"
         app:fastScrollAutoHide="true"
@@ -48,6 +61,11 @@
         android:id="@+id/nnf_buttons_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/dp8"
+        android:layout_marginRight="@dimen/dp8"
+        android:layout_marginBottom="@dimen/dp8"
+        android:background="@drawable/bg_glass_panel"
+        android:padding="@dimen/dp6"
         android:layout_alignParentBottom="true">
 
         <LinearLayout
@@ -62,6 +80,11 @@
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_weight="1"
+                android:layout_marginRight="@dimen/dp4"
+                android:layout_marginEnd="@dimen/dp4"
+                android:background="@drawable/bg_secondary_button"
+                android:textColor="#DFF4FF"
+                android:textAllCaps="false"
                 android:text="@string/nnf_list_cancel"/>
 
             <Button
@@ -70,6 +93,12 @@
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_weight="1"
+                android:layout_marginLeft="@dimen/dp4"
+                android:layout_marginStart="@dimen/dp4"
+                android:background="@drawable/bg_primary_button"
+                android:textColor="#DFF4FF"
+                android:textStyle="bold"
+                android:textAllCaps="false"
                 android:text="@string/nnf_list_ok"/>
 
         </LinearLayout>
@@ -88,16 +117,22 @@
                 android:hint="@string/nnf_filename"
                 android:maxLines="1"
                 android:paddingLeft="8dp"
-                android:paddingRight="8dp"/>
+                android:paddingRight="8dp"
+                android:background="@drawable/bg_input_field"
+                android:textColor="#DFF4FF"
+                android:textColorHint="#6FB8DD"/>
 
             <ImageButton
                 android:id="@+id/nnf_button_ok_newfile"
                 style="?attr/borderlessButtonStyle"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
+                android:layout_marginLeft="@dimen/dp4"
+                android:layout_marginStart="@dimen/dp4"
                 android:hint="@string/nnf_list_ok"
+                android:background="@drawable/bg_primary_button"
                 app:srcCompat="@drawable/nnf_ic_save_black_24dp"
-                android:tint="?attr/nnf_save_icon_color"/>
+                android:tint="#4DD0E1"/>
 
         </LinearLayout>
     </FrameLayout>
@@ -107,5 +142,5 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_above="@id/nnf_buttons_container"
-        android:background="?nnf_separator_color"/>
+        android:background="@drawable/glass_divider"/>
 </RelativeLayout>

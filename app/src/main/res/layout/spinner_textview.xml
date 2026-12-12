@@ -5,4 +5,9 @@
     android:textSize="@dimen/inputSize"
     android:padding="@dimen/inputPadding"
     android:gravity="end"
-    android:id="@+id/text"/>
+    android:background="@drawable/bg_glass_row"
+    android:textColor="#DFF4FF"
+    android:textColorHint="#6FB8DD"
+    android:ellipsize="end"
+    android:singleLine="true"
+    android:id="@+id/text" />

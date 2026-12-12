@@ -3,18 +3,25 @@
                                                  xmlns:app="http://schemas.android.com/apk/res-auto"
                                                  android:layout_width="match_parent"
                                                  android:layout_height="match_parent"
+                                                 android:background="@drawable/bg_deep_gradient"
                                                  android:fitsSystemWindows="true">
 
     <android.support.design.widget.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/dp8"
+        android:layout_marginRight="@dimen/dp8"
+        android:layout_marginTop="@dimen/dp8"
+        android:background="@drawable/bg_glass_panel"
+        android:elevation="@dimen/dp4"
         android:theme="@style/AppTheme.AppBarOverlay">
 
         <android.support.v7.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
+            android:background="@android:color/transparent"
+            android:titleTextColor="#DFF4FF"
             app:popupTheme="@style/AppTheme.PopupOverlay" />
 
     </android.support.design.widget.AppBarLayout>
@@ -22,11 +29,18 @@
     <LinearLayout android:orientation="vertical"
                   android:layout_width="fill_parent"
                   android:layout_height="fill_parent"
+                  android:paddingLeft="@dimen/dp8"
+                  android:paddingRight="@dimen/dp8"
+                  android:paddingTop="@dimen/dp8"
+                  android:paddingBottom="@dimen/dp8"
+                  android:clipToPadding="false"
                   app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <FrameLayout android:id="@+id/fragment_container"
                      android:layout_width="match_parent"
-                     android:layout_height="match_parent" />
+                     android:layout_height="match_parent"
+                     android:background="@drawable/bg_glass_panel"
+                     android:clipToPadding="false" />
     </LinearLayout>
 
 
